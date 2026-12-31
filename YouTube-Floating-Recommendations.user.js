@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name         YouTube Floating Recommendations
 // @namespace    yt-floating-recommendations
-// @version      4.5.1
+// @version      4.5.2
 // @description  Компактные плавающие рекомендации YouTube
 // @author       ThreePerCento
-// @homepageURL  https://github.com/ThreePerCento/Reducing-the-YouTube-recommendations-section
-// @supportURL   https://github.com/ThreePerCento/Reducing-the-YouTube-recommendations-section/issues
+// @homepageURL  https://github.com/ThreePerCento/YouTube-Floating-Recommendations.user.js
+// @supportURL   https://github.com/ThreePerCento/YouTube-Floating-Recommendations.user.js/issues
 // @updateURL    https://raw.githubusercontent.com/ThreePerCento/YouTube-Floating-Recommendations/main/YouTube-Floating-Recommendations.user.js
 // @downloadURL  https://raw.githubusercontent.com/ThreePerCento/YouTube-Floating-Recommendations/main/YouTube-Floating-Recommendations.user.js
 // @match        https://www.youtube.com/*
@@ -114,6 +114,44 @@
 
         html.yt-fr4 #secondary::-webkit-scrollbar {
             display: none !important;
+        }
+
+        /* Горизонтальная прокрутка фильтров YouTube */
+
+        html.yt-fr4 #secondary #chips,
+        html.yt-fr4 #secondary yt-chip-cloud-renderer #chips,
+        html.yt-fr4 #secondary ytd-feed-filter-chip-bar-renderer #chips {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+
+            max-width: 100% !important;
+            width: 100% !important;
+
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
+
+            cursor: grab !important;
+            user-select: none !important;
+            -webkit-user-select: none !important;
+
+            touch-action: pan-y !important;
+            scroll-behavior: auto !important;
+        }
+
+        html.yt-fr4 #secondary #chips::-webkit-scrollbar {
+            display: none !important;
+        }
+
+        html.yt-fr4 #secondary #chips.yt-fr4-dragging {
+            cursor: grabbing !important;
+        }
+
+        html.yt-fr4 #secondary #chips > *,
+        html.yt-fr4 #secondary #chips yt-chip-cloud-chip-renderer {
+            flex-shrink: 0 !important;
         }
 
         /* Шапка рекомендаций */
@@ -474,6 +512,96 @@
         document.body.appendChild(button);
     }
 
+    /* Горизонтальное перетаскивание фильтров */
+
+    function enableChipDragging(panel) {
+        const selectors = [
+            'ytd-feed-filter-chip-bar-renderer #chips',
+            'yt-chip-cloud-renderer #chips',
+            '#chips.yt-chip-cloud-renderer',
+            '#chips'
+        ];
+
+        const containers = new Set();
+
+        for (const selector of selectors) {
+            panel.querySelectorAll(selector).forEach(element => {
+                if (element.scrollWidth > element.clientWidth) {
+                    containers.add(element);
+                }
+            });
+        }
+
+        containers.forEach(container => {
+            if (container.dataset.ytFrDragBound === 'true') return;
+
+            container.dataset.ytFrDragBound = 'true';
+
+            let startX = 0;
+            let startScrollLeft = 0;
+            let dragging = false;
+            let pointerId = null;
+            let suppressClick = false;
+
+            container.addEventListener('pointerdown', e => {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+                startX = e.clientX;
+                startScrollLeft = container.scrollLeft;
+                dragging = false;
+                pointerId = e.pointerId;
+            });
+
+            window.addEventListener('pointermove', e => {
+                if (pointerId === null || e.pointerId !== pointerId) return;
+
+                const deltaX = e.clientX - startX;
+
+                if (!dragging && Math.abs(deltaX) > 5) {
+                    dragging = true;
+                    container.classList.add('yt-fr4-dragging');
+                }
+
+                if (dragging) {
+                    if (e.cancelable) e.preventDefault();
+
+                    container.scrollLeft = startScrollLeft - deltaX;
+                }
+            }, { passive: false });
+
+            const stopDragging = e => {
+                if (pointerId === null) return;
+                if (e && e.pointerId !== pointerId) return;
+
+                if (dragging) {
+                    suppressClick = true;
+
+                    setTimeout(() => {
+                        suppressClick = false;
+                    }, 250);
+                }
+
+                dragging = false;
+                pointerId = null;
+
+                container.classList.remove('yt-fr4-dragging');
+            };
+
+            window.addEventListener('pointerup', stopDragging);
+            window.addEventListener('pointercancel', stopDragging);
+
+            container.addEventListener('click', e => {
+                if (!suppressClick) return;
+
+                e.preventDefault();
+                e.stopPropagation();
+                e.stopImmediatePropagation();
+
+                suppressClick = false;
+            }, true);
+        });
+    }
+
     /* Создание панели рекомендаций */
 
     function createPanel() {
@@ -582,6 +710,10 @@
                 window.addEventListener('pointerup', stop);
             });
         }
+
+        /* Включение перетаскивания фильтров */
+
+        enableChipDragging(panel);
 
         apply();
     }
