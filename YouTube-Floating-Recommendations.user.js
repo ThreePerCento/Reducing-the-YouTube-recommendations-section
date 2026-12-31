@@ -6,8 +6,8 @@
 // @author       ThreePerCento
 // @homepageURL  https://github.com/ThreePerCento/Reducing-the-YouTube-recommendations-section
 // @supportURL   https://github.com/ThreePerCento/Reducing-the-YouTube-recommendations-section/issues
-// @updateURL    https://raw.githubusercontent.com/ThreePerCento/YouTube-Floating-Recommendations.user.js/main/YouTube%20Floating%20Recommendations
-// @downloadURL  https://raw.githubusercontent.com/ThreePerCento/YouTube-Floating-Recommendations.user.js/main/YouTube%20Floating%20Recommendations
+// @updateURL    https://raw.githubusercontent.com/ThreePerCento/YouTube-Floating-Recommendations/main/YouTube-Floating-Recommendations.user.js
+// @downloadURL  https://raw.githubusercontent.com/ThreePerCento/YouTube-Floating-Recommendations/main/YouTube-Floating-Recommendations.user.js
 // @match        https://www.youtube.com/*
 // @grant        GM_addStyle
 // @run-at       document-idle
