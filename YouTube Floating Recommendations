@@ -1,8 +1,13 @@
 // ==UserScript==
 // @name         YouTube Floating Recommendations
 // @namespace    yt-floating-recommendations
-// @version      4.5
+// @version      4.5.1
 // @description  Компактные плавающие рекомендации YouTube
+// @author       ThreePerCento
+// @homepageURL  https://github.com/ThreePerCento/Reducing-the-YouTube-recommendations-section
+// @supportURL   https://github.com/ThreePerCento/Reducing-the-YouTube-recommendations-section/issues
+// @updateURL    https://raw.githubusercontent.com/ThreePerCento/Reducing-the-YouTube-recommendations-section/refs/heads/main/YouTube%20Floating%20Recommendations
+// @downloadURL  https://raw.githubusercontent.com/ThreePerCento/Reducing-the-YouTube-recommendations-section/refs/heads/main/YouTube%20Floating%20Recommendations
 // @match        https://www.youtube.com/*
 // @grant        GM_addStyle
 // @run-at       document-idle
