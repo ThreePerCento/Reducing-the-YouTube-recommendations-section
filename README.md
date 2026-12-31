@@ -2,7 +2,7 @@
 
 Для установки необходимо расширение [Tampermonkey](https://www.tampermonkey.net/).
 
-**[УСТАНОВИТЬ YOUTUBE FLOATING RECOMMENDATIONS](https://raw.githubusercontent.com/ThreePerCento/Reducing-the-YouTube-recommendations-section/refs/heads/main/YouTube%20Floating%20Recommendations)**
+**[УСТАНОВИТЬ YOUTUBE FLOATING RECOMMENDATIONS](https://raw.githubusercontent.com/ThreePerCento/Reducing-the-YouTube-recommendations-section/refs/heads/main/YouTube-Floating-Recommendations.user.js)**
 
 Нажмите на ссылку выше, после чего Tampermonkey предложит установить скрипт. Подтвердите установку.
 
