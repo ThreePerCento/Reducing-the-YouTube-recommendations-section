@@ -1,6 +1,3 @@
-Установка и работа осуществляется через расширение Tampermonkey для Google Chrome и других браузеров. 
-https://tampermonkey.net/
-
 **Установка скрипта**
 
 Для установки необходимо расширение [Tampermonkey](https://www.tampermonkey.net/).
